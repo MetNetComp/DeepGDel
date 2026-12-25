@@ -1,0 +1,26 @@
+[build-system]
+requires = ["setuptools>=77.0.3"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "deepgdel"
+version = "0.3.1"
+description = "Protein and metabolite sequence models for gene retention classification"
+readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE"]
+requires-python = ">=3.10"
+dependencies = ["torch>=2.6", "numpy>=1.24"]
+
+[project.scripts]
+deepgdel = "deepgdel.cli:main"
+
+[project.urls]
+Repository = "https://github.com/MetNetComp/DeepGDel"
+Paper = "https://doi.org/10.1109/TCBBIO.2025.3590141"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+deepgdel = ["data/*/model.pt", "data/*/genes.zip", "data/*/labels.zip", "data/*/metabolites.csv"]

@@ -1,0 +1,10 @@
+metabolite,gene,retained
+T1,G2,0
+T1,G1,1
+T1,G3,0
+T2,G3,1
+T2,G2,1
+T2,G1,0
+T3,G1,1
+T3,G2,0
+T3,G3,1
