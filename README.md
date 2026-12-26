@@ -10,7 +10,11 @@ DeepGDel uses deep learning to predict candidate gene deletion strategies for gr
 
 ![Protein and metabolite sequence encoders joined by a pairwise classifier](docs/figures/overview.png)
 
-Gene-M encodes amino acid sequences and Meta-M encodes SMILES. Each LSTM encoder averages normalized hidden states over the non-padding positions. A classifier combines the two vectors by elementwise multiplication and returns a retention score. During training, two decoders also reconstruct the original sequences.
+1. **Encode the genes and the target.** Gene-M reads the amino acid sequence of each gene’s protein. Meta-M reads the target metabolite’s SMILES string. Each LSTM encoder averages its normalized hidden states over the sequence, skipping padding, to produce one vector per input.
+2. **Score each gene for that target.** Pred-M multiplies each protein vector by the target vector element by element. A neural network maps the resulting vector to a retention score between 0 and 1.
+3. **Build a candidate deletion strategy.** DeepGDel marks genes with scores above the chosen threshold for retention and the rest for deletion. Each target gets its own strategy.
+
+During training, Gene-M and Meta-M learn to reconstruct their input sequences while Pred-M learns from known gene retention and deletion labels. DeepGDel trains all three modules together on [balanced gene–target pairs](docs/custom-data.md#training).
 
 ## Installation
 
