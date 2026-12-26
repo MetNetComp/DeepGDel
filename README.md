@@ -14,7 +14,7 @@ DeepGDel uses deep learning to predict candidate gene deletion strategies for gr
 2. **Score each gene for that target.** Pred-M multiplies each protein vector by the target vector element by element. A neural network maps the resulting vector to a retention score between 0 and 1.
 3. **Build a candidate deletion strategy.** DeepGDel marks genes with scores above the chosen threshold for retention and the rest for deletion. Each target gets its own strategy.
 
-During training, Gene-M and Meta-M learn to reconstruct their input sequences while Pred-M learns from known gene retention and deletion labels. DeepGDel trains all three modules together on [balanced gene–target pairs](docs/custom-data.md#training).
+DeepGDel learns from gene deletion strategies collected from [MetNetComp](https://www.genome.jp/metnetcomp/database1/indexFiles/). Each strategy supplies retention and deletion labels for a target metabolite. Gene-M and Meta-M learn to reconstruct their input sequences while Pred-M learns to predict these labels. DeepGDel trains all three modules together on [balanced gene–target pairs](docs/custom-data.md#training).
 
 ## Installation
 
@@ -62,6 +62,8 @@ Replace the example directory with your own UTF-8 tables. For prediction, supply
 | genes.csv | `gene,sequence` | Training and prediction |
 | metabolites.csv | `metabolite,smiles` | Training and prediction |
 | labels.csv | `metabolite,gene,retained` | Training |
+
+To prepare `labels.csv` from [MetNetComp](https://www.genome.jp/metnetcomp/database1/indexFiles/), select a reference strategy for each target in your model. Write one row per gene–target pair, with `retained` set to `1` for a retained gene or `0` for a deleted gene. Use the same IDs as in `genes.csv` and `metabolites.csv`.
 
 ## Read the results
 
